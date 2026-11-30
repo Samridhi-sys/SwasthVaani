@@ -40,7 +40,8 @@ loadDotEnv(path.join(__dirname, "..", ".env"));
 
 // ------------------------------------------------------------------- settings
 const PORT = Number(process.env.PORT) || 3000;
-const MODEL = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-20b";
+
 const GROQ_URL = process.env.GROQ_API_URL || "https://api.groq.com/openai/v1/chat/completions";
 const PUBLIC_DIR = path.join(__dirname, "..", "public");
 const MAX_BODY_BYTES = 64 * 1024;
