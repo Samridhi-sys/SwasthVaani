@@ -227,6 +227,13 @@ const server = http.createServer(async (req, res) => {
       return await handleAi(req, res);
     }
     if (req.method === "GET" || req.method === "HEAD") {
+            if (route === "/api/tts") {
+        const q = new URL(req.url, "http://localhost").searchParams.get("q") || "";
+        const r = await fetch("https://googleapis.com" + encodeURIComponent(q), { headers: { "User-Agent": "Mozilla/5.0" } });
+        res.writeHead(200, { "Content-Type": "audio/mpeg" });
+        return res.end(Buffer.from(await r.arrayBuffer()));
+      }
+
       return serveStatic(req, res);
     }
     res.writeHead(405);
