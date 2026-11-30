@@ -1,0 +1,12 @@
+services:
+  swasthvani:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      # Optional. Taken from your shell or from a local .env file (see .env.example).
+      # The app starts and shows its main screen even if this is empty.
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+    restart: unless-stopped
