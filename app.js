@@ -66,8 +66,8 @@ function playRemote(text, fail) {
   const next = () => {
     const piece = _queue.shift();
     if (!piece) return;
-    const url =
-      "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ta&q=" + encodeURIComponent(piece);
+        const url = "/api/tts?q=" + encodeURIComponent(piece);
+
     const audio = new Audio(url);
     _audio = audio;
     audio.onended = next;
